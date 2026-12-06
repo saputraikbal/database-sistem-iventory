@@ -1,7 +1,7 @@
--- Query Laporan Pergerakan Stok Inventori
+-- Query Laporan Pergerakan Stok Toko Outfit
 -- Dibuat oleh: Anggota 3
 
-USE inventori_db;
+USE toko_outfit_db;
 
 -- 1. Daftar barang yang stoknya di bawah atau sama dengan stok minimum (perlu restok)
 SELECT
@@ -26,8 +26,8 @@ SELECT
   b.kode_barang,
   b.nama_barang,
   dt.jumlah,
-  dt.harga_saat_transaksi,
-  (dt.jumlah * dt.harga_saat_transaksi) AS subtotal_nilai
+  dt.harga_transaksi,
+  (dt.jumlah * dt.harga_transaksi) AS subtotal_nilai
 FROM detail_transaksi dt
 JOIN transaksi t ON dt.id_transaksi = t.id_transaksi
 JOIN barang b ON dt.id_barang = b.id_barang
@@ -51,7 +51,7 @@ SELECT
   k.nama_kategori,
   COUNT(b.id_barang) AS jumlah_item,
   SUM(b.stok) AS total_stok_unit,
-  SUM(b.stok * b.harga) AS estimasi_nilai_rupiah
+  SUM(b.stok * b.harga_satuan) AS estimasi_nilai_rupiah
 FROM kategori k
 LEFT JOIN barang b ON k.id_kategori = b.id_kategori
 GROUP BY k.id_kategori, k.nama_kategori
